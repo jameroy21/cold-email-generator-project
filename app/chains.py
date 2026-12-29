@@ -1,5 +1,5 @@
 import os
-from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.exceptions import OutputParserException
@@ -9,7 +9,12 @@ load_dotenv()
 
 class Chain:
     def __init__(self):
-        self.llm = ChatGroq(temperature=0, groq_api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.1-70b-versatile")
+        self.llm = ChatOpenAI(
+            temperature=0,
+            base_url="https://myrikko.ai/v1",
+            api_key=os.environ["MYRIKKO_API_KEY"],
+            model="glm-5.3",
+        )
 
     def extract_jobs(self, cleaned_text):
         prompt_extract = PromptTemplate.from_template(
@@ -57,4 +62,4 @@ class Chain:
         return res.content
 
 if __name__ == "__main__":
-    print(os.getenv("GROQ_API_KEY"))
+    print("MYRIKKO_API_KEY set:", bool(os.getenv("MYRIKKO_API_KEY")))
